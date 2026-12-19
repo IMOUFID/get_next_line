@@ -1,21 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/19 20:06:59 by imoufid           #+#    #+#             */
+/*   Updated: 2026/12/19 20:07:43 by imoufid          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line_bonus.h"
 
-int main()
+int	main(void)
 {
-    int     fd1;
-    char    *line;
+	int		fd1;
+	int		fd2;
+	char	*line;
 
-    fd1 = open("test.txt", O_RDONLY);
-    if (fd1 < 0)
-        return (1);
-    close(fd1);
-    line = get_next_line(fd1);
-    while (line)
-    {
-        printf("%s", line);
-        free(line);
-        line = get_next_line(fd1);
-    }
-    close(fd1);
-    return (0);
+	fd1 = open("test.txt", O_RDONLY);
+	fd2 = open("test1.txt", O_RDONLY);
+	if (fd1 < 0 || fd2 < 0)
+		return (1);
+	line = get_next_line(fd1);
+	printf("%s", line);
+	free(line);
+	line = get_next_line(fd2);
+	printf("%s", line);
+	free(line);
+	line = get_next_line(fd1);
+	printf("%s", line);
+	free(line);
+	line = get_next_line(fd2);
+	printf("%s", line);
+	free(line);
+	close(fd1);
+	close(fd2);
+	return (0);
 }

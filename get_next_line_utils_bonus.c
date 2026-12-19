@@ -5,83 +5,94 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/17 16:39:38 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/18 21:50:34 by imoufid          ###   ########.fr       */
+/*   Created: 2026/12/17 06:42:22 by imoufid           #+#    #+#             */
+/*   Updated: 2026/12/19 20:03:14 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t  ft_strlen(char *str)
+void	*ft_free(char *str1, char *str2)
 {
-    size_t  i;
-
-    i = 0;
-    if (!str)
-        return (0);
-    while (str[i])
-        i++;
-    return (i);
+	free(str1);
+	free(str2);
+	return (NULL);
 }
 
-static char    *str_join(char *str1, char *str2)
+size_t	ft_strlen(char *str)
 {
-    char    *new;
-    size_t     i;
-    size_t     len;
+	size_t	i;
 
-    i = 0;
-    len = ft_strlen(str1) + ft_strlen(str2);
-    new = malloc(len + 1);
-    if (!new)
-        return (NULL);
-    while (str1 && *str1)
-        new[i++] = *str1++;
-    while (str2 && *str2)
-        new[i++] = *str2++;
-    new[i] = '\0';
-    return (new);
+	i = 0;
+	if (!str)
+		return (0);
+	while (str[i])
+		i++;
+	return (i);
 }
 
-static int  ft_strchr(char *str, char c)
+static char	*str_join(char *str1, char *str2)
 {
-    if (!str)
-        return (0);
-    while (*str)
-    {
-        if (*str == c)
-            return (1);
-        str++;
-    }
-    return (0);
+	char	*new;
+	size_t	i;
+	size_t	j;
+	size_t	len;
+
+	i = 0;
+	len = ft_strlen(str1) + ft_strlen(str2);
+	new = malloc(len + 1);
+	if (!new)
+		return (ft_free(str1, NULL));
+	j = 0;
+	while (str1 && str1[j])
+		new[i++] = str1[j++];
+	j = 0;
+	while (str2 && str2[j])
+		new[i++] = str2[j++];
+	new[i] = '\0';
+	free(str1);
+	free(str2);
+	return (new);
 }
 
-char    *ft_read(int fd, char *str)
+static int	ft_strchr(char *str, char c)
 {
-    ssize_t     bytes;
-    char        buffer[(size_t)BUFFER_SIZE + 1];
-    char        *tmp;
-    int         i;
+	if (!str)
+		return (0);
+	while (*str)
+	{
+		if (*str == c)
+			return (1);
+		str++;
+	}
+	return (0);
+}
 
-    i = 0;
-    while (!i)
-    {
-        bytes = read(fd, buffer, BUFFER_SIZE);
-        if (bytes < 0)
-        {
-            free(str);
-            str = NULL;
-            return (NULL);
-        }
-        if (bytes == 0)
-            return (str);
-        buffer[bytes] = '\0';
-        tmp = str_join(str, buffer);
-        free(str);
-        if (!tmp)
-            return (NULL);
-        str = tmp;
-        i = ft_strchr(str, '\n');
-    }
-    return (str);
+char	*ft_read(int fd, char *str)
+{
+	ssize_t	bytes;
+	char	*buffer;
+	int		i;
+
+	i = 0;
+	while (!i)
+	{
+		buffer = malloc((size_t)BUFFER_SIZE + 1);
+		if (!buffer)
+			return (ft_free(str, NULL));
+		bytes = read(fd, buffer, BUFFER_SIZE);
+		if (bytes < 0)
+			return (ft_free(buffer, str));
+		if (bytes == 0)
+		{
+			free(buffer);
+			return (str);
+		}
+		buffer[bytes] = '\0';
+		str = str_join(str, buffer);
+		if (!str)
+			return (NULL);
+		i = ft_strchr(str, '\n');
+	}
+	return (str);
 }
