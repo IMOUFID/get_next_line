@@ -6,11 +6,11 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 06:42:22 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/19 20:03:14 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/19 20:28:07 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 void	*ft_free(char *str1, char *str2)
 {
@@ -42,7 +42,7 @@ static char	*str_join(char *str1, char *str2)
 	len = ft_strlen(str1) + ft_strlen(str2);
 	new = malloc(len + 1);
 	if (!new)
-		return (ft_free(str1, NULL));
+		return (ft_free(str1, str2));
 	j = 0;
 	while (str1 && str1[j])
 		new[i++] = str1[j++];

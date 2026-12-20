@@ -6,11 +6,11 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 16:34:21 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/19 20:02:45 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/19 20:23:09 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 static char	*ft_get_line(char *str)
 {
@@ -67,7 +67,7 @@ char	*get_next_line(int fd)
 	static char	*stash[1048576];
 	char		*res;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd > 1048576)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= 1048576)
 		return (NULL);
 	stash[fd] = ft_read(fd, stash[fd]);
 	if (!stash[fd])
