@@ -6,7 +6,7 @@
 /*   By: imoufid <imoufid@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 08:01:35 by imoufid           #+#    #+#             */
-/*   Updated: 2026/12/20 10:46:52 by imoufid          ###   ########.fr       */
+/*   Updated: 2026/12/21 11:03:11 by imoufid          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,5 +81,10 @@ char	*get_next_line(int fd)
 	stash = ft_new_stash(stash);
 	if (!stash)
 		return (ft_free(res, NULL));
+	if (!*stash)
+	{
+		free(stash);
+		stash = NULL;
+	}
 	return (res);
 }
